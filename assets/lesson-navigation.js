@@ -64,8 +64,7 @@ export function createExerciseHelp(rule, getExerciseId) {
   return wrapper;
 }
 
-export function initReferenceNavigation() {
-  const url = new URL(location.href);
+function incomingExercise(url) {
   const origin = url.searchParams.get("exerciseReturn");
   if (!origin) return;
   const separator = origin.lastIndexOf("#");
@@ -75,9 +74,15 @@ export function initReferenceNavigation() {
   const target = getTarget(url);
   if (!target || !/^[\w-]+$/.test(id) ||
       !lessonPaths.some((lessonPath) => path === lessonPath || path === `${lessonPath}index.html`)) return;
-  showReturn(exerciseURL(path, id));
+  return { target, href: exerciseURL(path, id) };
+}
+
+export function initReferenceNavigation() {
+  const incoming = incomingExercise(new URL(location.href));
+  if (!incoming) return;
+  showReturn(incoming.href);
   activateHeader();
-  requestAnimationFrame(() => revealRule(target));
+  requestAnimationFrame(() => revealRule(incoming.target));
 }
 
 export function initLessonNavigation({ focusExercise, refreshAttempt }) {
@@ -103,11 +108,12 @@ export function initLessonNavigation({ focusExercise, refreshAttempt }) {
     const position = currentState().studyPosition;
     const returnId = currentState().studyReturn;
     const target = getTarget();
-    showReturn(returnId ? exerciseURL(location.pathname, returnId) : null);
+    const incoming = incomingExercise(new URL(location.href));
+    showReturn(returnId ? exerciseURL(location.pathname, returnId) : incoming?.href);
     measure();
 
     if (resumeId && focusExercise(resumeId, true)) return;
-    if (returnId && target && !position) {
+    if ((returnId || incoming) && target && !position) {
       revealRule(target);
       return;
     }
