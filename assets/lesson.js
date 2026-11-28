@@ -1,4 +1,5 @@
 import { course } from "./courses.js";
+import { createExerciseHelp, initLessonNavigation } from "./lesson-navigation.js";
 import { makeAttempt, reportHeader, reportItem, reportName, reportText } from "./assessment.js";
 
 const form = document.querySelector("#exercises");
@@ -7,6 +8,8 @@ const printReport = document.querySelector("#print-report");
 const lessonIndex = course.lessons.findIndex((lesson) => lesson.id === form.dataset.lesson);
 const lesson = course.lessons[lessonIndex];
 const { exercises } = await import(`${lesson.path}exercises.js`);
+const storageKey = `serbian-study:${new URL(lesson.path, import.meta.url).pathname}`;
+let checkedAttempt = null;
 
 function element(tag, attributes = {}, ...children) {
   const node = document.createElement(tag);
@@ -40,7 +43,8 @@ function textAnswer(group, item, promptId) {
   return {
     node: element("div", { class: "text-answer" }, input, letters),
     read: () => input.value,
-    reset: () => { input.value = ""; },
+    restore: (value) => { input.value = value ?? ""; },
+    focusTarget: () => input,
   };
 }
 
@@ -53,7 +57,10 @@ function choiceAnswer(item, promptId) {
   return {
     node: choices,
     read: () => choices.querySelector(":checked")?.value ?? "",
-    reset: () => { choices.querySelectorAll("input").forEach((input) => { input.checked = false; }); },
+    restore: (value) => {
+      for (const input of choices.querySelectorAll("input")) input.checked = input.value === value;
+    },
+    focusTarget: () => choices.querySelector(":checked") ?? choices.querySelector("input"),
   };
 }
 
@@ -90,7 +97,12 @@ function orderAnswer(item, promptId) {
   return {
     node: element("div", { role: "group", "aria-labelledby": promptId }, selected, words),
     read: () => order.map((index) => item.words[index]).join(" "),
-    reset: () => { order.length = 0; render(); },
+    draft: () => [...order],
+    restore: (value) => {
+      order.splice(0, order.length, ...(value ?? []));
+      render();
+    },
+    focusTarget: () => bankButtons.find((key) => !key.hidden) ?? selected.querySelector("button"),
   };
 }
 
@@ -99,6 +111,12 @@ exercises.forEach((group, groupIndex) => {
   const section = element("section", { class: "exercise-group", id: group.id },
     element("h3", {}, `Задание ${groupIndex + 1}. ${group.title}`));
   if (group.instruction) section.append(element("p", {}, group.instruction));
+  let lastFocused;
+  if (group.help) {
+    section.append(createExerciseHelp(group.help, () => lastFocused
+      ?? controls.find((control) => control.group === group && !control.read().trim())?.item.id
+      ?? group.items[0].id));
+  }
   const list = element("ol", { class: "exercise-list" });
   for (const item of group.items) {
     const promptId = `${item.id}-prompt`;
@@ -109,7 +127,11 @@ exercises.forEach((group, groupIndex) => {
     if (promptTag === "label") prompt.htmlFor = `${item.id}-answer`;
     if (item.lang || ["input", "order"].includes(group.type)) prompt.lang = item.lang ?? "sr-Latn";
     const feedback = element("div", { class: "feedback", hidden: "" });
-    list.append(element("li", { class: "question", id: item.id, tabindex: "-1" }, prompt, control.node, feedback));
+    control.node.addEventListener("focusin", () => { lastFocused = item.id; });
+    const question = element("li", { class: "question", id: item.id, tabindex: "-1" }, prompt, control.node);
+    if (item.help) question.append(createExerciseHelp(item.help, () => item.id));
+    question.append(feedback);
+    list.append(question);
     controls.push({ group, item, ...control, feedback });
   }
   section.append(list);
@@ -120,8 +142,9 @@ const submit = element("button", { class: "button primary", type: "submit" }, "�
 const firstQuestion = document.getElementById(controls[0].item.id);
 const reset = button("Сбросить ответы", () => {
   if (window.confirm("Очистить все введённые ответы?")) {
-    controls.forEach((control) => control.reset());
-    markEditing();
+    controls.forEach((control) => control.restore());
+    clearResult();
+    saveDraft();
     firstQuestion.focus();
   }
 });
@@ -132,6 +155,54 @@ const mark = element("p", { hidden: "", class: "editing-notice", role: "status" 
 
 function markEditing() {
   mark.hidden = false;
+  saveDraft();
+}
+
+function saveDraft() {
+  const openDetails = [...form.closest("main").querySelectorAll("details[id][open]")].map((node) => node.id);
+  try {
+    sessionStorage.setItem(storageKey, JSON.stringify({
+      answers: Object.fromEntries(controls.map((control) => [control.item.id, control.draft ? control.draft() : control.read()])),
+      checkedAttempt,
+      editing: !mark.hidden,
+      openDetails,
+    }));
+  } catch {
+    // The current document still works if the browser prevents session storage.
+  }
+}
+
+function refreshAttempt() {
+  let draft;
+  try {
+    draft = JSON.parse(sessionStorage.getItem(storageKey));
+  } catch {
+    return;
+  }
+  if (!draft) return;
+  controls.forEach((control) => control.restore(draft.answers[control.item.id]));
+  const attempt = draft.checkedAttempt;
+  if (attempt?.checked.length === controls.length &&
+      attempt.checked.every((entry, index) => entry.id === controls[index].item.id)) {
+    attempt.date = new Date(attempt.date);
+    renderResult(attempt);
+    mark.hidden = !draft.editing;
+  } else {
+    clearResult();
+  }
+  for (const detail of form.closest("main").querySelectorAll("details[id]")) {
+    detail.open = draft.openDetails.includes(detail.id);
+  }
+}
+
+function focusExercise(id, reveal) {
+  const control = controls.find(({ item }) => item.id === id);
+  if (!control) return false;
+  if (reveal) document.getElementById(id).scrollIntoView({ block: "start" });
+  const target = control.focusTarget();
+  target?.focus({ preventScroll: true });
+  target?.scrollIntoView({ block: "nearest" });
+  return true;
 }
 
 function renderPrint(attempt) {
@@ -176,23 +247,32 @@ function renderSummary(attempt) {
     for (const item of issues) {
       links.append(element("li", {}, element("a", { href: `#${item.id}` }, `${item.prompt} · ${item.label}`)));
     }
-    summary.append(element("details", { class: "issues" },
+    summary.append(element("details", { class: "issues", id: "attempt-issues" },
       element("summary", {}, `Перейти к разбору (${issues.length})`), links));
   }
   mark.hidden = true;
   summary.hidden = false;
-  heading.focus();
 }
 
 form.addEventListener("input", markEditing);
 form.addEventListener("click", (event) => {
   if (event.target.closest(".word, .letter")) markEditing();
 });
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const attempt = makeAttempt(course.title, lesson, controls.map((control) => ({
-    group: control.group, item: control.item, answer: control.read(),
-  })));
+function clearResult() {
+  checkedAttempt = null;
+  mark.hidden = true;
+  summary.hidden = true;
+  summary.replaceChildren();
+  printReport.replaceChildren();
+  document.body.classList.remove("has-report");
+  for (const { feedback } of controls) {
+    feedback.hidden = true;
+    feedback.replaceChildren();
+  }
+}
+
+function renderResult(attempt) {
+  checkedAttempt = attempt;
   attempt.checked.forEach((item, index) => {
     const { feedback } = controls[index];
     feedback.dataset.status = item.status;
@@ -205,7 +285,22 @@ form.addEventListener("submit", (event) => {
   });
   renderPrint(attempt);
   renderSummary(attempt);
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  renderResult(makeAttempt(course.title, lesson, controls.map((control) => ({
+    group: control.group, item: control.item, answer: control.read(),
+  }))));
+  saveDraft();
+  document.getElementById("result-heading").focus();
 });
+
+form.closest("main").addEventListener("toggle", (event) => {
+  if (event.target.matches("details[id]")) saveDraft();
+}, true);
+refreshAttempt();
+initLessonNavigation({ focusExercise, refreshAttempt });
 
 const navigation = document.querySelector("#lesson-navigation");
 const previous = course.lessons[lessonIndex - 1];
