@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>Словарь · Srpski jezik</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="module" src="../assets/dictionary.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="../" lang="sr-Latn"><span class="brand-mark" aria-hidden="true">S</span> Srpski jezik</a>
+      <nav aria-label="Основная навигация">
+        <a href="../course/">Курс</a><a href="../reference/">Справочник</a><a href="./" aria-current="page">Словарь</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="frame compact">
+    <a class="back" href="../course/">← Оглавление курса</a>
+    <h1>Словарь</h1>
+    <p class="lede">Слова и выражения из первых двух уроков. Заглавная буква в произношении показывает ударение.</p>
+    <div class="dictionary-controls">
+      <fieldset class="dictionary-direction">
+        <legend>Направление</legend>
+        <label><input type="radio" name="direction" value="sr" checked> Сербский → русский</label>
+        <label><input type="radio" name="direction" value="ru"> Русский → сербский</label>
+      </fieldset>
+    </div>
+    <div class="dictionary-search-panel" role="search" aria-label="Поиск по словарю">
+      <label for="dictionary-query">Слово, форма или выражение</label>
+      <div class="dictionary-search">
+        <input id="dictionary-query" type="search" autocomplete="off" spellcheck="false">
+        <button class="button" type="button" id="dictionary-clear">Очистить</button>
+      </div>
+      <div class="dictionary-letters" role="group" aria-label="Сербские буквы">
+        <button class="button" type="button" lang="sr-Latn">č</button>
+        <button class="button" type="button" lang="sr-Latn">ć</button>
+        <button class="button" type="button" lang="sr-Latn">š</button>
+        <button class="button" type="button" lang="sr-Latn">ž</button>
+        <button class="button" type="button" lang="sr-Latn">đ</button>
+      </div>
+    </div>
+    <p id="dictionary-status" role="status"></p>
+    <div id="dictionary-results"></div>
+    <noscript><p>Для поиска и просмотра словаря включите JavaScript.</p></noscript>
+  </main>
+  <footer class="site-footer"><div class="frame"><a href="../" lang="sr-Latn">Srpski jezik</a><a href="../reference/">Справочник</a></div></footer>
+</body>
+</html>
