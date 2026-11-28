@@ -6,14 +6,19 @@
   <meta name="theme-color" content="#f8f6ef">
   <title>Справочник · Srpski jezik</title>
   <link rel="stylesheet" href="../assets/style.css">
+  <script type="module">
+    import { initReferenceNavigation } from "../assets/lesson-navigation.js";
+    initReferenceNavigation();
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Перейти к содержанию</a>
-  <header class="site-header">
+  <header class="site-header" data-study-header>
     <div class="frame header-inner">
-      <a class="brand" href="../" lang="sr-Latn"><span class="brand-mark" aria-hidden="true">S</span> Srpski jezik</a>
+      <a class="brand" href="../" lang="sr-Latn" aria-label="Srpski jezik"><span class="brand-mark" aria-hidden="true">S</span> <span class="brand-name">Srpski jezik</span></a>
       <nav aria-label="Основная навигация"><a href="../course/">Курс</a><a href="../reference/" aria-current="page">Справочник</a><a href="../dictionary/">Словарь</a></nav>
     </div>
+    <div class="frame study-return"><a data-exercise-return hidden>Вернуться к заданию</a></div>
   </header>
   <main id="main" class="frame compact">
     <a class="back" href="../course/">← Оглавление курса</a>
@@ -29,6 +34,18 @@
           <li><a href="../lesson-01/#questions">Вопросы с <span lang="sr-Latn">biti</span></a></li>
           <li><a href="../lesson-01/#short-answers">Короткие ответы</a></li>
         </ul>
+        <section class="reference-rule" id="negative-biti">
+          <h3>Слитные отрицательные формы <span lang="sr-Latn">biti</span></h3>
+          <p>Выбери отрицательную форму по лицу. Она пишется одним словом и может начинать предложение.</p>
+        </section>
+        <section class="reference-rule" id="yes-no-questions">
+          <h3>Вопросы с <span lang="sr-Latn">da li</span> и <span lang="sr-Latn">li</span></h3>
+          <p>Начни с <span lang="sr-Latn">da li</span> и добавь краткую форму <span lang="sr-Latn">biti</span>. Другой способ — поставить <span lang="sr-Latn">li</span> после полной формы глагола. В третьем лице единственного числа обычно говорят <span lang="sr-Latn">je li</span>.</p>
+        </section>
+        <section class="reference-rule" id="question-words">
+          <h3>Вопросы с вопросительным словом</h3>
+          <p>Начни с вопросительного слова, затем поставь краткую форму <span lang="sr-Latn">biti</span>. В таком вопросе <span lang="sr-Latn">da li</span> не нужно.</p>
+        </section>
       </section>
       <section class="reference-card">
         <h2>Возвратные глаголы</h2>
@@ -39,6 +56,18 @@
           <li><a href="../lesson-01/#reflexive-negation">Отрицания</a></li>
           <li><a href="../lesson-01/#reflexive-questions">Вопросы</a></li>
         </ul>
+        <section class="reference-rule" id="se-placement">
+          <h3>Порядок слов с <span lang="sr-Latn">se</span></h3>
+          <p>Если начинаешь с личного местоимения, поставь <span lang="sr-Latn">se</span> сразу после него. Если начинаешь с глагола, поставь <span lang="sr-Latn">se</span> после глагола.</p>
+        </section>
+        <section class="reference-rule" id="negative-se">
+          <h3>Отрицание с <span lang="sr-Latn">se</span></h3>
+          <p>Поставь <span lang="sr-Latn">ne</span> перед глаголом. С местоимением в начале предложения <span lang="sr-Latn">se</span> стоит после него. Без местоимения <span lang="sr-Latn">se</span> можно поставить после глагола.</p>
+        </section>
+        <section class="reference-rule" id="questions-with-se">
+          <h3>Вопросы с <span lang="sr-Latn">se</span></h3>
+          <p>Поставь <span lang="sr-Latn">se</span> после <span lang="sr-Latn">da li</span> или вопросительного слова, затем добавь глагол. В вопросе, который начинается с глагола, порядок такой: глагол, <span lang="sr-Latn">li</span>, <span lang="sr-Latn">se</span>.</p>
+        </section>
       </section>
       <section class="reference-card">
         <h2>Слова и фразы</h2>
