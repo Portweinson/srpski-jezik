@@ -100,6 +100,7 @@ a.catalog-link:hover { border-color: var(--green); }
 .example [lang] { color: var(--green-dark); font-weight: 650; }
 .table-wrap { max-width: 100%; overflow-x: auto; margin-block: 1rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--surface); }
 table { width: 100%; border-collapse: collapse; font-size: .96rem; line-height: 1.45; }
+.table-wrap-wide table { min-width: 29rem; }
 td, th { padding: .62rem clamp(.35rem, 1.8vw, .85rem); text-align: start; vertical-align: top; }
 th { background: var(--green-soft); color: var(--green-dark); }
 td { border-top: 1px solid var(--line); }

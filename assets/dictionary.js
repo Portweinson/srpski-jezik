@@ -1,5 +1,6 @@
 import { cards } from "./dictionary-data.js";
 import { buildIndex, searchIndex } from "./dictionary-index.js";
+import { course } from "./courses.js";
 
 const index = buildIndex(cards);
 const query = document.querySelector("#dictionary-query");
@@ -53,13 +54,15 @@ function showWord(card, showHeading) {
   lessons.className = "dictionary-meta";
   for (const [position, lesson] of card.lessons.entries()) {
     if (position) lessons.append(" · ");
-    if (lesson === 1) {
-      const link = element("a", "Урок 1");
-      link.href = "../lesson-01/";
-      lessons.append(link);
-    } else {
-      lessons.append("Урок " + lesson);
+    const path = course.lessons.find(({ number }) => number === lesson)?.path;
+    const label = "Урок " + lesson;
+    if (!path) {
+      lessons.append(label);
+      continue;
     }
+    const link = element("a", label);
+    link.href = path;
+    lessons.append(link);
   }
   word.append(lessons);
   return word;
