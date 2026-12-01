@@ -138,7 +138,7 @@ exercises.forEach((group, groupIndex) => {
   form.append(section);
 });
 
-const submit = element("button", { class: "button primary", type: "submit" }, "Проверить урок");
+const check = button("Проверить урок", checkLesson, "primary");
 const firstQuestion = document.getElementById(controls[0].item.id);
 const reset = button("Сбросить ответы", () => {
   if (window.confirm("Очистить все введённые ответы?")) {
@@ -148,7 +148,7 @@ const reset = button("Сбросить ответы", () => {
     firstQuestion.focus();
   }
 });
-form.append(element("div", { class: "actions" }, submit, reset));
+form.append(element("div", { class: "actions" }, check, reset));
 
 const mark = element("p", { hidden: "", class: "editing-notice", role: "status" },
   "Показан результат последней проверки. Нажмите «Проверить урок», чтобы оценить текущие ответы.");
@@ -287,14 +287,16 @@ function renderResult(attempt) {
   renderSummary(attempt);
 }
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
+function checkLesson() {
   renderResult(makeAttempt(course.title, lesson, controls.map((control) => ({
     group: control.group, item: control.item, answer: control.read(),
   }))));
   saveDraft();
   document.getElementById("result-heading").focus();
-});
+}
+
+// A keyboard action in an answer field must never submit the lesson.
+form.addEventListener("submit", (event) => event.preventDefault());
 
 form.closest("main").addEventListener("toggle", (event) => {
   if (event.target.matches("details[id]")) saveDraft();
