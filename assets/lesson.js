@@ -109,7 +109,7 @@ function orderAnswer(item, promptId) {
 const controls = [];
 exercises.forEach((group, groupIndex) => {
   const section = element("section", { class: "exercise-group", id: group.id },
-    element("h3", {}, `Задание ${groupIndex + 1}. ${group.title}`));
+    element("h3", {}, `Задание ${group.number ?? groupIndex + 1}. ${group.title}`));
   if (group.instruction) section.append(element("p", {}, group.instruction));
   let lastFocused;
   if (group.help) {
@@ -129,7 +129,10 @@ exercises.forEach((group, groupIndex) => {
     const feedback = element("div", { class: "feedback", hidden: "" });
     control.node.addEventListener("focusin", () => { lastFocused = item.id; });
     const question = element("li", { class: "question", id: item.id, tabindex: "-1" }, prompt, control.node);
-    if (item.help) question.append(createExerciseHelp(item.help, () => item.id));
+    if (item.number) question.value = item.number;
+    for (const rule of [item.help ?? []].flat()) {
+      question.append(createExerciseHelp(rule, () => item.id));
+    }
     question.append(feedback);
     list.append(question);
     controls.push({ group, item, ...control, feedback });
