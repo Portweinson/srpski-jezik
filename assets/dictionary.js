@@ -42,7 +42,7 @@ function showWord(card, showHeading) {
     const details = element("details");
     details.append(element("summary", "Формы и грамматика"));
     if (card.forms.length) {
-      const forms = element("p", "В уроках: ");
+      const forms = element("p", "Формы: ");
       forms.append(element("span", card.forms.join(", "), "sr-Latn"));
       details.append(forms);
     }
