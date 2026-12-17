@@ -46,7 +46,7 @@ export const cards = [
     "forms": ["Beogradu"],
     "lessons": [3, 4],
     "senses": [{"translations": ["Белград"]}],
-    "grammar": "Beogradu — местный падеж, u Beogradu «в Белграде». В источнике также отмечен вариант беОград."
+    "grammar": "У названия есть варианты бЕоград и беОград. Местный падеж — Beogradu. В сочетании Univerzitet u Beogradu дан вариант беОграду."
   },
   {
     "id": "biti",
@@ -75,7 +75,7 @@ export const cards = [
     "pronunciation": {"text": "брАт", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/brat"]},
     "forms": ["braća"],
     "lessons": [2, 4],
-    "senses": [{"translations": ["брат"]}],
+    "senses": [{"translations": ["брат", "братья"]}],
     "grammar": "Собирательная форма в значении множественного числа — braća."
   },
   {
@@ -167,7 +167,7 @@ export const cards = [
     "id": "dobro-došli",
     "lemma": "dobro došli",
     "partOfSpeech": "устойчивое выражение",
-    "pronunciation": {"text": "дОбро дошли", "status": "pending", "sources": ["https://govoridictionaries.com/sr-en/dobro", "https://govoridictionaries.com/sr-en/do%C4%87i"]},
+    "pronunciation": {"text": "дОбро дОшли", "status": "pending", "sources": ["https://govoridictionaries.com/sr-en/dobro", "https://govoridictionaries.com/sr-en/do%C4%87i"]},
     "forms": ["dobro došao", "dobro došla", "dobro došle"],
     "lessons": [3, 4],
     "senses": [{"translations": ["добро пожаловать"], "context": "Приветствие при встрече гостей."}],
@@ -407,7 +407,7 @@ export const cards = [
     "pronunciation": {"text": "Име", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/ime"]},
     "forms": ["imena"],
     "lessons": [1, 2, 4],
-    "senses": [{"translations": ["имя"]}],
+    "senses": [{"translations": ["имя", "имена"]}],
     "grammar": "Именительный множественного числа — imena."
   },
   {
@@ -531,11 +531,11 @@ export const cards = [
     "id": "kako-se-zoveš",
     "lemma": "kako se zoveš",
     "partOfSpeech": "устойчивое выражение",
-    "pronunciation": {"text": "кАко се зОвеш", "status": "components", "sources": ["https://govoridictionaries.com/sr-en/kako", "https://govoridictionaries.com/sr-en/se", "https://en.wiktionary.org/wiki/zvati#Serbo-Croatian", "https://en.wiktionary.org/wiki/zovem#Serbo-Croatian", "https://en.wiktionary.org/wiki/zovemo#Serbo-Croatian", "https://hrcak.srce.hr/file/299965"]},
-    "forms": ["Kako se zovete"],
+    "pronunciation": {"text": "кАко се зОвеш", "status": "components", "sources": ["https://govoridictionaries.com/sr-en/kako", "https://govoridictionaries.com/sr-en/se", "https://en.wiktionary.org/wiki/zoveš#Serbo-Croatian"]},
+    "forms": [],
     "lessons": [1, 3, 4],
-    "senses": [{"translations": ["как тебя зовут?"], "example": {"sr": "Kako se zoveš? — Zovem se Ana.", "ru": "Как тебя зовут? — Меня зовут Ана."}}],
-    "grammar": "Kako se zovete — обращение на вы."
+    "senses": [{"translations": ["как тебя зовут?"], "context": "Обращение на ты к одному человеку.", "example": {"sr": "Kako se zoveš? — Zovem se Ana.", "ru": "Как тебя зовут? — Меня зовут Ана."}}],
+    "grammar": "Zoveš — второе лицо единственного числа. Вежливо или к группе — Kako se zovete?"
   },
   {
     "id": "kako-si",
@@ -554,7 +554,7 @@ export const cards = [
     "pronunciation": {"text": "кньИга", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/knjiga"]},
     "forms": ["knjige"],
     "lessons": [2, 3, 4],
-    "senses": [{"translations": ["книга"]}],
+    "senses": [{"translations": ["книга", "книги"]}],
     "grammar": "Именительный множественного числа — knjige."
   },
   {
@@ -603,7 +603,7 @@ export const cards = [
     "pronunciation": {"text": "кУча", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/ku%C4%87a#Serbo-Croatian"]},
     "forms": ["kuće", "kuću", "kući"],
     "lessons": [1, 2, 4],
-    "senses": [{"translations": ["дом", "жилище"], "context": "Дом как здание или место, где живут. Dom может подчёркивать родное место.", "example": {"sr": "Ovo je moja kuća.", "ru": "Это мой дом."}}],
+    "senses": [{"translations": ["дом", "жилище"], "context": "Дом как здание или место, где живут. Dom может подчёркивать родное место.", "example": {"sr": "Ovo je moja kuća.", "ru": "Это мой дом."}}, {"translations": ["дома"], "context": "Дома́ — несколько зданий. Если человек до́ма, говорят kod kuće.", "example": {"sr": "Ovo su naše kuće.", "ru": "Это наши дома."}}],
     "grammar": "Kuće — родительный ед. числа в kod kuće, kuću — винительный в imam kuću, kući — форма дательного/местного, а в idem kući употребляется как наречие направления. Именительный множественного числа — kuće."
   },
   {
@@ -622,17 +622,17 @@ export const cards = [
     "pronunciation": {"text": "лЕкар", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/lekar"]},
     "forms": ["lekari"],
     "lessons": [1, 2, 3, 4],
-    "senses": [{"translations": ["врач", "доктор"], "context": "В курсе употребляется и о женщине. Возможна форма lekarka.", "example": {"sr": "Ona je lekar.", "ru": "Она врач."}}],
+    "senses": [{"translations": ["врач", "доктор", "врачи"], "context": "В курсе употребляется и о женщине. Возможна форма lekarka.", "example": {"sr": "Ona je lekar.", "ru": "Она врач."}}],
     "grammar": "Именительный множественного числа — lekari."
   },
   {
     "id": "lekarka",
     "lemma": "lekarka",
     "partOfSpeech": "существительное, ж. р.",
-    "pronunciation": {"text": "лекарка", "status": "pending", "sources": []},
+    "pronunciation": {"text": "лЕкарка", "status": "pending", "sources": []},
     "forms": ["lekarke"],
     "lessons": [3, 4],
-    "senses": [{"translations": ["врач", "доктор"], "context": "Форма женского рода по отношению к lekar.", "example": {"sr": "Ona je lekarka.", "ru": "Она врач."}}],
+    "senses": [{"translations": ["врач", "доктор", "врачи"], "context": "Форма женского рода по отношению к lekar.", "example": {"sr": "Ona je lekarka.", "ru": "Она врач."}}],
     "grammar": "Именительный множественного числа — lekarke."
   },
   {
@@ -688,7 +688,7 @@ export const cards = [
     "pronunciation": {"text": "мОй", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/moj"]},
     "forms": ["moja", "moje", "moji", "mog", "mojeg"],
     "lessons": [1, 2, 3, 4],
-    "senses": [{"translations": ["мой", "моя", "моё"]}],
+    "senses": [{"translations": ["мой", "моя", "моё", "мои"]}],
     "grammar": "Moj — мужской род, moja — женский, moje — средний. Согласуется с предметом. Во множественном числе по родам — moji, moje, moja. Mog и mojeg — родительный ед. числа мужского и среднего рода."
   },
   {
@@ -718,7 +718,7 @@ export const cards = [
     "pronunciation": {"text": "мОре", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/more"]},
     "forms": ["mora"],
     "lessons": [2, 4],
-    "senses": [{"translations": ["море"]}],
+    "senses": [{"translations": ["море", "моря"]}],
     "grammar": "Именительный множественного числа — mora."
   },
   {
@@ -775,7 +775,7 @@ export const cards = [
     "pronunciation": {"text": "нАш", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/na%C5%A1"]},
     "forms": ["naša", "naše", "naši"],
     "lessons": [2, 4],
-    "senses": [{"translations": ["наш", "наша", "наше"]}],
+    "senses": [{"translations": ["наш", "наша", "наше", "наши"]}],
     "grammar": "Naš — мужской род, naša — женский, naše — средний. Во множественном числе по родам — naši, naše, naša."
   },
   {
@@ -873,7 +873,7 @@ export const cards = [
     "pronunciation": {"text": "нОвинар", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/novinar#Serbo-Croatian"]},
     "forms": ["novinari"],
     "lessons": [2, 3, 4],
-    "senses": [{"translations": ["журналист"]}],
+    "senses": [{"translations": ["журналист", "журналисты"]}],
     "grammar": "Именительный множественного числа — novinari."
   },
   {
@@ -883,7 +883,7 @@ export const cards = [
     "pronunciation": {"text": "нОчь", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/no%C4%87#Serbo-Croatian"]},
     "forms": ["noći"],
     "lessons": [2, 4],
-    "senses": [{"translations": ["ночь"]}],
+    "senses": [{"translations": ["ночь", "ночи"]}],
     "grammar": "Женский род, хотя слово оканчивается на согласную. Именительный множественного числа — noći."
   },
   {
@@ -980,7 +980,7 @@ export const cards = [
     "pronunciation": {"text": "пАрк", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/park"]},
     "forms": ["parkovi"],
     "lessons": [2, 4],
-    "senses": [{"translations": ["парк"]}],
+    "senses": [{"translations": ["парк", "парки"]}],
     "grammar": "Именительный множественного числа — parkovi."
   },
   {
@@ -990,14 +990,14 @@ export const cards = [
     "pronunciation": {"text": "пАсош", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/paso%C5%A1#Serbo-Croatian"]},
     "forms": ["pasoši"],
     "lessons": [2, 3, 4],
-    "senses": [{"translations": ["паспорт"]}],
+    "senses": [{"translations": ["паспорт", "паспорта"]}],
     "grammar": "Именительный множественного числа — pasoši."
   },
   {
     "id": "pedro",
     "lemma": "Pedro",
     "partOfSpeech": "имя собственное",
-    "pronunciation": {"text": "педро", "status": "pending", "sources": []},
+    "pronunciation": {"text": "ПЕдро", "status": "pending", "sources": []},
     "forms": [],
     "lessons": [3, 4],
     "senses": [{"translations": ["Педро"], "context": "Мужское личное имя."}]
@@ -1009,7 +1009,7 @@ export const cards = [
     "pronunciation": {"text": "пЕро", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/pero"]},
     "forms": ["pera"],
     "lessons": [2, 4],
-    "senses": [{"translations": ["перо"], "context": "Перо птицы или письменное перо. Обычная шариковая ручка — hemijska olovka.", "example": {"sr": "Ovo je pero.", "ru": "Это перо."}}],
+    "senses": [{"translations": ["перо", "перья"], "context": "Перо птицы или письменное перо. Обычная шариковая ручка — hemijska olovka.", "example": {"sr": "Ovo je pero.", "ru": "Это перо."}}],
     "grammar": "Именительный множественного числа — pera."
   },
   {
@@ -1124,7 +1124,7 @@ export const cards = [
     "pronunciation": {"text": "прОфесор", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/profesor"]},
     "forms": ["profesori"],
     "lessons": [2, 3, 4],
-    "senses": [{"translations": ["преподаватель", "профессор"], "context": "Так называют и школьного преподавателя или преподавателя вуза без профессорского звания.", "example": {"sr": "On je profesor.", "ru": "Он преподаватель."}}],
+    "senses": [{"translations": ["преподаватель", "профессор", "преподаватели", "профессора"], "context": "Так называют и школьного преподавателя или преподавателя вуза без профессорского звания.", "example": {"sr": "On je profesor.", "ru": "Он преподаватель."}}],
     "grammar": "Именительный множественного числа — profesori."
   },
   {
@@ -1152,10 +1152,10 @@ export const cards = [
     "lemma": "put",
     "partOfSpeech": "существительное, м. р.",
     "pronunciation": {"text": "пУт", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/put"]},
-    "forms": [],
+    "forms": ["putevi", "putovi"],
     "lessons": [3, 4],
-    "senses": [{"translations": ["путь", "дорога"], "context": "Дорога или поездка.", "example": {"sr": "Srećan put!", "ru": "Счастливого пути!"}}, {"translations": ["раз"], "context": "С порядковыми числительными обозначает повторяемость.", "example": {"sr": "Prvi put sam ovde.", "ru": "Я здесь первый раз."}}],
-    "grammar": "В значении «дорога» во множественном числе — putevi. В prvi put означает «раз»."
+    "senses": [{"translations": ["путь", "дорога", "дороги", "пути"], "context": "Дорога или поездка.", "example": {"sr": "Srećan put!", "ru": "Счастливого пути!"}}, {"translations": ["раз"], "context": "С порядковыми числительными обозначает повторяемость.", "example": {"sr": "Prvi put sam ovde.", "ru": "Я здесь первый раз."}}],
+    "grammar": "Именительный множественного числа в значении «дорога» — putevi или putovi. В выражении prvi put слово put означает «раз»."
   },
   {
     "id": "raditi",
@@ -1193,7 +1193,7 @@ export const cards = [
     "pronunciation": {"text": "рЕч", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/re%C4%8D"]},
     "forms": ["reči"],
     "lessons": [2, 3, 4],
-    "senses": [{"translations": ["слово"]}],
+    "senses": [{"translations": ["слово", "слова"]}],
     "grammar": "Reči в Stavite reči — винительный падеж мн. числа. Именительный множественного числа — reči."
   },
   {
@@ -1203,7 +1203,7 @@ export const cards = [
     "pronunciation": {"text": "рЕчник", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/re%C4%8Dnik#Serbo-Croatian"]},
     "forms": ["rečnici"],
     "lessons": [2, 4],
-    "senses": [{"translations": ["словарь"]}],
+    "senses": [{"translations": ["словарь", "словари"]}],
     "grammar": "Именительный множественного числа — rečnici."
   },
   {
@@ -1261,7 +1261,7 @@ export const cards = [
     "forms": ["sve", "svi", "sva"],
     "lessons": [3, 4],
     "senses": [{"translations": ["весь"]}, {"translations": ["всё"], "context": "Самостоятельная форма о положении дел в целом.", "example": {"sr": "Sve je u redu.", "ru": "Всё в порядке."}}, {"translations": ["все"], "context": "Svi, sve, sva выбирают по роду во множественном числе.", "example": {"sr": "Svi studenti su ovde.", "ru": "Все студенты здесь."}}],
-    "grammar": "Sve — форма среднего рода в значении «всё»."
+    "grammar": "В единственном числе sve означает «всё». Во множественном числе «все» — svi для мужского рода, sve для женского и sva для среднего."
   },
   {
     "id": "se",
@@ -1279,7 +1279,7 @@ export const cards = [
     "pronunciation": {"text": "сЕло", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/selo"]},
     "forms": ["sela"],
     "lessons": [2, 4],
-    "senses": [{"translations": ["село", "деревня"]}],
+    "senses": [{"translations": ["село", "деревня", "сёла", "деревни"]}],
     "grammar": "Именительный множественного числа — sela."
   },
   {
@@ -1289,14 +1289,14 @@ export const cards = [
     "pronunciation": {"text": "сЕстра", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/sestra"]},
     "forms": ["sestre"],
     "lessons": [2, 3, 4],
-    "senses": [{"translations": ["сестра"]}],
+    "senses": [{"translations": ["сестра", "сёстры"]}],
     "grammar": "Именительный множественного числа — sestre."
   },
   {
     "id": "silvija",
     "lemma": "Silvija",
     "partOfSpeech": "имя собственное",
-    "pronunciation": {"text": "силвийа", "status": "pending", "sources": []},
+    "pronunciation": {"text": "СИлвийа", "status": "pending", "sources": []},
     "forms": [],
     "lessons": [2, 3, 4],
     "senses": [{"translations": ["Сильвия"], "context": "Женское личное имя."}]
@@ -1395,7 +1395,7 @@ export const cards = [
     "pronunciation": {"text": "стУдент", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/student"]},
     "forms": ["studenti"],
     "lessons": [1, 2, 3, 4],
-    "senses": [{"translations": ["студент"], "context": "Учащийся вуза. Школьник — učenik.", "example": {"sr": "Ja sam student.", "ru": "Я студент."}}],
+    "senses": [{"translations": ["студент", "студенты"], "context": "Учащийся вуза. Школьник — učenik.", "example": {"sr": "Ja sam student.", "ru": "Я студент."}}],
     "grammar": "Именительный множественного числа — studenti."
   },
   {
@@ -1405,7 +1405,7 @@ export const cards = [
     "pronunciation": {"text": "стУденткиня", "status": "verified", "sources": ["https://bcsgrammarandtextbook.org/Keys/view_key.cgi/key.pdf?2%2C1%2CS="]},
     "forms": ["studentkinje"],
     "lessons": [2, 3, 4],
-    "senses": [{"translations": ["студентка"], "context": "Учащаяся вуза. Школьница — učenica.", "example": {"sr": "Ja sam studentkinja.", "ru": "Я студентка."}}],
+    "senses": [{"translations": ["студентка", "студентки"], "context": "Учащаяся вуза. Школьница — učenica.", "example": {"sr": "Ja sam studentkinja.", "ru": "Я студентка."}}],
     "grammar": "Именительный множественного числа — studentkinje."
   },
   {
@@ -1501,7 +1501,7 @@ export const cards = [
     "pronunciation": {"text": "телЕфон", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/telefon#Serbo-Croatian"]},
     "forms": ["telefoni"],
     "lessons": [2, 4],
-    "senses": [{"translations": ["телефон"]}],
+    "senses": [{"translations": ["телефон", "телефоны"]}],
     "grammar": "Именительный множественного числа — telefoni."
   },
   {
@@ -1539,7 +1539,7 @@ export const cards = [
     "pronunciation": {"text": "твОй", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/tvoj"]},
     "forms": ["tvoja", "tvoje", "tvoji"],
     "lessons": [2, 4],
-    "senses": [{"translations": ["твой", "твоя", "твоё"]}],
+    "senses": [{"translations": ["твой", "твоя", "твоё", "твои"]}],
     "grammar": "Tvoj — мужской род, tvoja — женский, tvoje — средний. Во множественном числе по родам — tvoji, tvoje, tvoja."
   },
   {
@@ -1588,7 +1588,7 @@ export const cards = [
     "pronunciation": {"text": "Ученица", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/u%C4%8Denica#Serbo-Croatian"]},
     "forms": ["učenice"],
     "lessons": [2, 4],
-    "senses": [{"translations": ["ученица", "школьница"]}],
+    "senses": [{"translations": ["ученица", "школьница", "ученицы"]}],
     "grammar": "Именительный множественного числа — učenice."
   },
   {
@@ -1598,7 +1598,7 @@ export const cards = [
     "pronunciation": {"text": "Ученик", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/u%C4%8Denik#Serbo-Croatian"]},
     "forms": ["učenici"],
     "lessons": [2, 4],
-    "senses": [{"translations": ["ученик", "школьник"], "context": "Учащийся школы. Студент вуза — student.", "example": {"sr": "On je učenik.", "ru": "Он школьник."}}],
+    "senses": [{"translations": ["ученик", "школьник", "ученики"], "context": "Учащийся школы. Студент вуза — student.", "example": {"sr": "On je učenik.", "ru": "Он школьник."}}],
     "grammar": "Именительный множественного числа — učenici."
   },
   {
@@ -1617,7 +1617,7 @@ export const cards = [
     "pronunciation": {"text": "вАш", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/va%C5%A1#Serbo-Croatian"]},
     "forms": ["vaša", "vaše", "vaši"],
     "lessons": [2, 3, 4],
-    "senses": [{"translations": ["ваш", "ваша", "ваше"]}],
+    "senses": [{"translations": ["ваш", "ваша", "ваше", "ваши"]}],
     "grammar": "Vaš — мужской род, vaša — женский, vaše — средний. Подходит и при вежливом обращении к одному человеку. Во множественном числе по родам — vaši, vaše, vaša."
   },
   {
@@ -1740,7 +1740,7 @@ export const cards = [
     "pronunciation": {"text": "чАс", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/%C4%8Das#Serbo-Croatian"]},
     "forms": ["časovi", "času"],
     "lessons": [2, 4],
-    "senses": [{"translations": ["урок", "занятие"], "context": "Занятие с преподавателем. Для урока как раздела учебника — lekcija.", "example": {"sr": "Čas srpskog jezika.", "ru": "Урок сербского языка."}}, {"translations": ["час", "момент"], "context": "Для длительности ровно в 60 минут обычно употребляется sat."}],
+    "senses": [{"translations": ["урок", "занятие", "занятия", "уроки"], "context": "Занятие с преподавателем. Для урока как раздела учебника — lekcija.", "example": {"sr": "Čas srpskog jezika.", "ru": "Урок сербского языка."}}, {"translations": ["час", "момент"], "context": "Для длительности ровно в 60 минут обычно употребляется sat."}],
     "grammar": "Именительный множественного числа — časovi. Času — местный падеж ед. числа."
   },
   {
@@ -1799,7 +1799,7 @@ export const cards = [
     "pronunciation": {"text": "учиОница", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/učionica#Serbo-Croatian"]},
     "forms": ["učionice", "učionici"],
     "lessons": [4],
-    "senses": [{"translations": ["аудитория", "классная комната"]}],
+    "senses": [{"translations": ["аудитория", "классная комната", "аудитории"], "context": "Помещение для занятий. Группа учащихся в диалоге — grupa.", "example": {"sr": "Studenti su u učionici.", "ru": "Студенты в аудитории."}}],
     "grammar": "Именительный множественного числа — učionice. Učionici — местный падеж ед. числа."
   },
   {
@@ -1809,7 +1809,7 @@ export const cards = [
     "pronunciation": {"text": "грУпа", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/grupa#Serbo-Croatian"]},
     "forms": ["grupe"],
     "lessons": [4],
-    "senses": [{"translations": ["группа"]}],
+    "senses": [{"translations": ["группа", "группы"]}],
     "grammar": "Именительный множественного числа — grupe."
   },
   {
@@ -1839,7 +1839,7 @@ export const cards = [
     "pronunciation": {"text": "пОлазник", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/polaznik#Serbo-Croatian"]},
     "forms": ["polaznici"],
     "lessons": [4],
-    "senses": [{"translations": ["слушатель", "участник курса"]}],
+    "senses": [{"translations": ["слушатель", "участник курса"], "context": "Так называют того, кто посещает курс или программу обучения.", "example": {"sr": "Ja sam polaznik kursa.", "ru": "Я слушатель курса."}}],
     "grammar": "Именительный множественного числа — polaznici."
   },
   {
@@ -1849,7 +1849,7 @@ export const cards = [
     "pronunciation": {"text": "шкОла", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/škola#Serbo-Croatian"]},
     "forms": ["škole"],
     "lessons": [4],
-    "senses": [{"translations": ["школа"]}],
+    "senses": [{"translations": ["школа", "школы"]}],
     "grammar": "Именительный множественного числа — škole."
   },
   {
@@ -1869,7 +1869,7 @@ export const cards = [
     "pronunciation": {"text": "грАд", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/grad#Serbo-Croatian"]},
     "forms": ["gradovi"],
     "lessons": [4],
-    "senses": [{"translations": ["город"]}],
+    "senses": [{"translations": ["город", "города"]}],
     "grammar": "Именительный множественного числа — gradovi."
   },
   {
@@ -1889,7 +1889,7 @@ export const cards = [
     "pronunciation": {"text": "стАн", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/stan#Serbo-Croatian"]},
     "forms": ["stanovi"],
     "lessons": [4],
-    "senses": [{"translations": ["квартира"]}],
+    "senses": [{"translations": ["квартира", "квартиры"]}],
     "grammar": "Именительный множественного числа — stanovi."
   },
   {
@@ -1899,7 +1899,7 @@ export const cards = [
     "pronunciation": {"text": "мУж", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/muž#Serbo-Croatian"]},
     "forms": ["muževi"],
     "lessons": [4],
-    "senses": [{"translations": ["муж"]}],
+    "senses": [{"translations": ["муж", "мужья"]}],
     "grammar": "Именительный множественного числа — muževi."
   },
   {
@@ -1909,7 +1909,7 @@ export const cards = [
     "pronunciation": {"text": "брОй", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/broj#Serbo-Croatian"]},
     "forms": ["brojevi"],
     "lessons": [4],
-    "senses": [{"translations": ["число", "номер"]}],
+    "senses": [{"translations": ["число", "числа"], "context": "При счёте или в математике.", "example": {"sr": "Pet je broj.", "ru": "Пять — это число."}}, {"translations": ["номер", "номера"], "context": "Для обозначения телефона, дома или документа.", "example": {"sr": "Koji je vaš broj telefona?", "ru": "Какой у вас номер телефона?"}}],
     "grammar": "Именительный множественного числа — brojevi."
   },
   {
@@ -1919,7 +1919,7 @@ export const cards = [
     "pronunciation": {"text": "крАй", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/kraj#Serbo-Croatian"]},
     "forms": ["krajevi"],
     "lessons": [4],
-    "senses": [{"translations": ["край", "район", "конец"]}],
+    "senses": [{"translations": ["конец", "концы"], "context": "Завершение события или последняя часть чего-либо.", "example": {"sr": "Ovo je kraj časa.", "ru": "Это конец занятия."}}, {"translations": ["район", "районы"], "context": "Часть города, где живут или часто бывают.", "example": {"sr": "Živim u ovom kraju.", "ru": "Я живу в этом районе."}}, {"translations": ["край", "края"], "context": "Местность или родные места.", "example": {"sr": "Ovo je moj rodni kraj.", "ru": "Это мой родной край."}}],
     "grammar": "Именительный множественного числа — krajevi."
   },
   {
@@ -1929,7 +1929,7 @@ export const cards = [
     "pronunciation": {"text": "нОж", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/nož#Serbo-Croatian"]},
     "forms": ["noževi"],
     "lessons": [4],
-    "senses": [{"translations": ["нож"]}],
+    "senses": [{"translations": ["нож", "ножи"]}],
     "grammar": "Именительный множественного числа — noževi."
   },
   {
@@ -1939,7 +1939,7 @@ export const cards = [
     "pronunciation": {"text": "кОнь", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/konj#Serbo-Croatian"]},
     "forms": ["konji"],
     "lessons": [4],
-    "senses": [{"translations": ["лошадь", "конь"]}],
+    "senses": [{"translations": ["лошадь", "конь", "лошади"]}],
     "grammar": "Именительный множественного числа — konji."
   },
   {
@@ -1949,7 +1949,7 @@ export const cards = [
     "pronunciation": {"text": "пАс", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/pas#Serbo-Croatian"]},
     "forms": ["psi"],
     "lessons": [4],
-    "senses": [{"translations": ["собака"]}],
+    "senses": [{"translations": ["собака", "собаки"]}],
     "grammar": "Именительный множественного числа — psi."
   },
   {
@@ -1969,7 +1969,7 @@ export const cards = [
     "pronunciation": {"text": "мЕсто", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/mesto#Serbo-Croatian"]},
     "forms": ["mesta"],
     "lessons": [4],
-    "senses": [{"translations": ["место", "населённый пункт"]}],
+    "senses": [{"translations": ["место", "места"], "context": "Конкретное место, например сиденье в автобусе.", "example": {"sr": "Da li je ovo mesto slobodno?", "ru": "Это место свободно?"}}, {"translations": ["населённый пункт", "населённые пункты"], "context": "Город или село, например в анкете.", "example": {"sr": "Mesto rođenja", "ru": "Место рождения"}}],
     "grammar": "Именительный множественного числа — mesta."
   },
   {
@@ -1989,7 +1989,7 @@ export const cards = [
     "pronunciation": {"text": "йЕзеро", "status": "verified", "sources": ["https://govoridictionaries.com/sr-en/jezero"]},
     "forms": ["jezera"],
     "lessons": [4],
-    "senses": [{"translations": ["озеро"]}],
+    "senses": [{"translations": ["озеро", "озёра"]}],
     "grammar": "Именительный множественного числа — jezera."
   },
   {
@@ -2009,7 +2009,7 @@ export const cards = [
     "pronunciation": {"text": "йеднИна", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/jednina#Serbo-Croatian"]},
     "forms": [],
     "lessons": [4],
-    "senses": [{"translations": ["единственное число"]}]
+    "senses": [{"translations": ["единственное число"], "context": "Так называется форма для одного человека или предмета.", "example": {"sr": "Jednina — student.", "ru": "Единственное число — студент."}}]
   },
   {
     "id": "množina",
@@ -2018,7 +2018,7 @@ export const cards = [
     "pronunciation": {"text": "множИна", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/množina#Serbo-Croatian"]},
     "forms": [],
     "lessons": [4],
-    "senses": [{"translations": ["множественное число"]}]
+    "senses": [{"translations": ["множественное число"], "context": "Так называется форма для нескольких людей или предметов.", "example": {"sr": "Množina — studenti.", "ru": "Множественное число — студенты."}}]
   },
   {
     "id": "novinarka",
@@ -2037,8 +2037,8 @@ export const cards = [
     "pronunciation": {"text": "Учи", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/ući#Serbo-Croatian"]},
     "forms": ["uđite"],
     "lessons": [4],
-    "senses": [{"translations": ["войти"]}],
-    "grammar": "Uđite — приглашение войти, на вы."
+    "senses": [{"translations": ["войти", "входите"], "context": "Uđite — приглашение войти для одного человека на вы или для группы.", "example": {"sr": "Izvolite, uđite!", "ru": "Проходите, пожалуйста!"}}],
+    "grammar": "Uđite — приглашение войти, на вы. Ударение формы uđite требует сверки."
   },
   {
     "id": "studirati",
@@ -2047,8 +2047,8 @@ export const cards = [
     "pronunciation": {"text": "студИрати", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/studirati#Serbo-Croatian"]},
     "forms": ["studiram"],
     "lessons": [4],
-    "senses": [{"translations": ["учиться в вузе", "изучать"]}],
-    "grammar": "Studiram — я учусь в вузе."
+    "senses": [{"translations": ["учиться в вузе"], "context": "О высшем образовании. О школьнике обычно говорят ide u školu.", "example": {"sr": "Studiram na fakultetu.", "ru": "Я учусь в вузе."}}, {"translations": ["изучать"], "context": "Указывает на выбранную специальность или дисциплину.", "example": {"sr": "Studiram medicinu.", "ru": "Я изучаю медицину."}}],
+    "grammar": "Studiram — я учусь в вузе. Ударение формы studiram требует сверки."
   },
   {
     "id": "završiti",
@@ -2057,8 +2057,8 @@ export const cards = [
     "pronunciation": {"text": "завр́шити", "status": "verified", "sources": ["https://en.wiktionary.org/wiki/završiti#Serbo-Croatian"]},
     "forms": ["završio", "završila"],
     "lessons": [4],
-    "senses": [{"translations": ["закончить", "окончить"]}],
-    "grammar": "Završio sam / završila sam — я окончил / окончила."
+    "senses": [{"translations": ["закончить", "завершить"], "context": "Довести дело до конца.", "example": {"sr": "Završila sam posao.", "ru": "Я закончила работу."}}, {"translations": ["окончить"], "context": "Получить образование в учебном заведении.", "example": {"sr": "Završio sam fakultet.", "ru": "Я окончил вуз."}}],
+    "grammar": "Završio sam / završila sam — я окончил / окончила. Ударение форм završio и završila требует сверки."
   },
   {
     "id": "strani",
@@ -2219,46 +2219,46 @@ export const cards = [
     "id": "u-učionici",
     "lemma": "u učionici",
     "partOfSpeech": "выражение",
-    "pronunciation": {"text": "у учиОници", "status": "pending", "sources": []},
+    "pronunciation": {"text": "у учиОници", "status": "pending", "sources": ["https://govoridictionaries.com/sr-en/u", "https://en.wiktionary.org/wiki/učionica#Serbo-Croatian"]},
     "forms": [],
     "lessons": [4],
-    "senses": [{"translations": ["в аудитории", "в классе"]}]
+    "senses": [{"translations": ["в аудитории", "в классе"], "context": "Где? В помещении для занятий.", "example": {"sr": "Prva grupa je u učionici.", "ru": "Первая группа в аудитории."}}]
   },
   {
     "id": "u-institutu",
     "lemma": "u institutu",
     "partOfSpeech": "выражение",
-    "pronunciation": {"text": "у инстИтуту", "status": "pending", "sources": []},
+    "pronunciation": {"text": "у инстИтуту", "status": "pending", "sources": ["https://govoridictionaries.com/sr-en/u", "https://en.wiktionary.org/wiki/institut#Serbo-Croatian"]},
     "forms": [],
     "lessons": [4],
-    "senses": [{"translations": ["в институте"]}],
+    "senses": [{"translations": ["в институте"], "context": "Где? Человек уже находится в институте.", "example": {"sr": "U institutu sam.", "ru": "Я в институте."}}],
     "grammar": "Где? Местный падеж."
   },
   {
     "id": "na-fakultet",
     "lemma": "na fakultet",
     "partOfSpeech": "выражение",
-    "pronunciation": {"text": "на факУлтет", "status": "pending", "sources": []},
+    "pronunciation": {"text": "на факУлтет", "status": "pending", "sources": ["https://en.wiktionary.org/wiki/na#Serbo-Croatian", "https://en.wiktionary.org/wiki/fakultet#Serbo-Croatian"]},
     "forms": [],
     "lessons": [4],
-    "senses": [{"translations": ["в вуз", "на факультет"]}],
+    "senses": [{"translations": ["в вуз", "на факультет", "в институт"], "context": "Куда? Так говорят, когда идут на занятия в вуз.", "example": {"sr": "Idem na fakultet.", "ru": "Я иду в институт."}}],
     "grammar": "Куда? Направление движения."
   },
   {
     "id": "na-fakultetu",
     "lemma": "na fakultetu",
     "partOfSpeech": "выражение",
-    "pronunciation": {"text": "на факУлтету", "status": "pending", "sources": []},
+    "pronunciation": {"text": "на факУлтету", "status": "pending", "sources": ["https://en.wiktionary.org/wiki/na#Serbo-Croatian", "https://en.wiktionary.org/wiki/fakultet#Serbo-Croatian"]},
     "forms": [],
     "lessons": [4],
-    "senses": [{"translations": ["в вузе", "на факультете"]}],
+    "senses": [{"translations": ["в вузе", "на факультете", "в институте"], "context": "Где? О месте учёбы в вузе.", "example": {"sr": "Studiram na fakultetu.", "ru": "Я учусь в институте."}}],
     "grammar": "Где? Место учёбы."
   },
   {
     "id": "polaznik-kursa",
     "lemma": "polaznik kursa",
     "partOfSpeech": "выражение",
-    "pronunciation": {"text": "пОлазник кУрса", "status": "pending", "sources": []},
+    "pronunciation": {"text": "пОлазник кУрса", "status": "components", "sources": ["https://en.wiktionary.org/wiki/polaznik#Serbo-Croatian", "https://govoridictionaries.com/sr-en/kurs"]},
     "forms": [],
     "lessons": [4],
     "senses": [{"translations": ["слушатель курса"]}]
@@ -2267,7 +2267,7 @@ export const cards = [
     "id": "institut-za-strane-jezike",
     "lemma": "Institut za strane jezike",
     "partOfSpeech": "название учреждения",
-    "pronunciation": {"text": "инстИтут за стрАне йЕзике", "status": "pending", "sources": []},
+    "pronunciation": {"text": "инстИтут за стрАне йЕзике", "status": "pending", "sources": ["https://en.wiktionary.org/wiki/institut#Serbo-Croatian", "https://en.wiktionary.org/wiki/za#Serbo-Croatian", "https://en.wiktionary.org/wiki/stran#Serbo-Croatian", "https://govoridictionaries.com/sr-en/jezik"]},
     "forms": [],
     "lessons": [4],
     "senses": [{"translations": ["Институт иностранных языков"]}]
@@ -2276,7 +2276,7 @@ export const cards = [
     "id": "univerzitet-u-beogradu",
     "lemma": "Univerzitet u Beogradu",
     "partOfSpeech": "название учреждения",
-    "pronunciation": {"text": "универзИтет у бЕограду", "status": "pending", "sources": []},
+    "pronunciation": {"text": "универзИтет у беОграду", "status": "components", "sources": ["https://en.wiktionary.org/wiki/univerzitet#Serbo-Croatian", "https://govoridictionaries.com/sr-en/u", "https://en.wiktionary.org/wiki/Beograd#Serbo-Croatian"]},
     "forms": [],
     "lessons": [4],
     "senses": [{"translations": ["Белградский университет"]}]
@@ -2285,7 +2285,7 @@ export const cards = [
     "id": "izvolite-uđite",
     "lemma": "Izvolite, uđite",
     "partOfSpeech": "выражение",
-    "pronunciation": {"text": "извОлите, Уджите", "status": "pending", "sources": []},
+    "pronunciation": {"text": "извОлите, Уджите", "status": "pending", "sources": ["https://govoridictionaries.com/sr-en/izvoleti", "https://govoridictionaries.com/sr-en/izvolite", "https://en.wiktionary.org/wiki/ući#Serbo-Croatian"]},
     "forms": [],
     "lessons": [4],
     "senses": [{"translations": ["проходите, пожалуйста", "входите, пожалуйста"]}]
@@ -2294,37 +2294,73 @@ export const cards = [
     "id": "kako-se-zovu",
     "lemma": "Kako se zovu",
     "partOfSpeech": "выражение",
-    "pronunciation": {"text": "кАко се зОву", "status": "pending", "sources": []},
+    "pronunciation": {"text": "кАко се зОву", "status": "components", "sources": ["https://govoridictionaries.com/sr-en/kako", "https://govoridictionaries.com/sr-en/se", "https://en.wiktionary.org/wiki/zovu#Serbo-Croatian"]},
     "forms": [],
     "lessons": [4],
-    "senses": [{"translations": ["как их зовут?"]}]
+    "senses": [{"translations": ["как их зовут?"], "context": "Спрашиваем об именах нескольких людей.", "example": {"sr": "Kako se zovu vaši prijatelji? — Zovu se Petar i Milan.", "ru": "Как зовут ваших друзей? — Их зовут Петар и Милан."}}]
   },
   {
     "id": "ko-nije-ovde",
     "lemma": "Ko nije ovde",
     "partOfSpeech": "выражение",
-    "pronunciation": {"text": "кО нИйе Овде", "status": "pending", "sources": []},
+    "pronunciation": {"text": "кО нИйе Овде", "status": "components", "sources": ["https://govoridictionaries.com/sr-en/ko", "https://en.wiktionary.org/wiki/nije#Serbo-Croatian", "https://govoridictionaries.com/sr-en/ovde"]},
     "forms": [],
     "lessons": [4],
-    "senses": [{"translations": ["кого здесь нет?"]}]
+    "senses": [{"translations": ["кого здесь нет?"], "context": "По-сербски буквально спрашивают «Кто не здесь?». В ответе нужен именительный падеж.", "example": {"sr": "Ko nije ovde? — Petar nije ovde.", "ru": "Кого здесь нет? — Петара."}}]
   },
   {
     "id": "nisu-svi-ovde",
     "lemma": "Nisu svi ovde",
     "partOfSpeech": "выражение",
-    "pronunciation": {"text": "нИсу свИ Овде", "status": "pending", "sources": []},
+    "pronunciation": {"text": "нИсу свИ Овде", "status": "components", "sources": ["https://en.wiktionary.org/wiki/nisu#Serbo-Croatian", "https://en.wiktionary.org/wiki/svi#Serbo-Croatian", "https://govoridictionaries.com/sr-en/ovde"]},
     "forms": [],
     "lessons": [4],
-    "senses": [{"translations": ["не все здесь"]}]
+    "senses": [{"translations": ["не все здесь"], "context": "Отсутствует хотя бы один человек. Для «никого здесь нет» говорят Ovde nema nikoga.", "example": {"sr": "Da li su svi ovde? — Nisu svi ovde.", "ru": "Все здесь? — Не все."}}]
   },
   {
     "id": "u-institut",
     "lemma": "u institut",
     "partOfSpeech": "выражение",
-    "pronunciation": {"text": "у инстИтут", "status": "pending", "sources": []},
+    "pronunciation": {"text": "у инстИтут", "status": "pending", "sources": ["https://govoridictionaries.com/sr-en/u", "https://en.wiktionary.org/wiki/institut#Serbo-Croatian"]},
     "forms": [],
     "lessons": [4],
-    "senses": [{"translations": ["в институт"]}],
+    "senses": [{"translations": ["в институт"], "context": "Куда? Речь о конкретном институте, например языковом.", "example": {"sr": "Idem u institut.", "ru": "Я иду в институт."}}],
     "grammar": "Куда? Винительный падеж."
+  },
+  {
+    "id": "kako-se-zovete",
+    "lemma": "Kako se zovete",
+    "partOfSpeech": "выражение",
+    "pronunciation": {"text": "кАко се зОвете", "status": "components", "sources": ["https://govoridictionaries.com/sr-en/kako", "https://govoridictionaries.com/sr-en/se", "https://en.wiktionary.org/wiki/zovete#Serbo-Croatian"]},
+    "forms": [],
+    "lessons": [1, 3, 4],
+    "senses": [{"translations": ["как вас зовут?"], "context": "Вежливо к одному человеку или к нескольким людям.", "example": {"sr": "Kako se zovete? — Zovem se Milan.", "ru": "Как вас зовут? — Меня зовут Милан."}}]
+  },
+  {
+    "id": "kako-se-zove",
+    "lemma": "Kako se zove",
+    "partOfSpeech": "выражение",
+    "pronunciation": {"text": "кАко се зОве", "status": "components", "sources": ["https://govoridictionaries.com/sr-en/kako", "https://govoridictionaries.com/sr-en/se", "https://en.wiktionary.org/wiki/zove#Serbo-Croatian"]},
+    "forms": [],
+    "lessons": [4],
+    "senses": [{"translations": ["как его зовут?", "как её зовут?", "как его или её зовут?"], "context": "Спрашиваем об одном человеке. Вопрос одинаков для мужчины и женщины.", "example": {"sr": "Kako se zove vaša drugarica? — Zove se Ana.", "ru": "Как зовут вашу подругу? — Её зовут Ана."}}]
+  },
+  {
+    "id": "zove-se",
+    "lemma": "Zove se",
+    "partOfSpeech": "выражение",
+    "pronunciation": {"text": "зОве се", "status": "components", "sources": ["https://govoridictionaries.com/sr-en/se", "https://en.wiktionary.org/wiki/zove#Serbo-Croatian"]},
+    "forms": [],
+    "lessons": [4],
+    "senses": [{"translations": ["его зовут", "её зовут"], "context": "Представляем одного человека. После местоимения se ставим перед глаголом.", "example": {"sr": "Zove se Nina. Ona se zove Nina.", "ru": "Её зовут Нина. Оба варианта равнозначны."}}]
+  },
+  {
+    "id": "zovu-se",
+    "lemma": "Zovu se",
+    "partOfSpeech": "выражение",
+    "pronunciation": {"text": "зОву се", "status": "components", "sources": ["https://govoridictionaries.com/sr-en/se", "https://en.wiktionary.org/wiki/zovu#Serbo-Croatian"]},
+    "forms": [],
+    "lessons": [4],
+    "senses": [{"translations": ["их зовут"], "context": "Представляем нескольких людей. После местоимения se ставим перед глаголом.", "example": {"sr": "Zovu se Maja i Sonja.", "ru": "Их зовут Майя и Соня."}}]
   }
 ];
